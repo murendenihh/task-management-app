@@ -1,0 +1,62 @@
+<div class="min-h-screen flex flex-col bg-gray-100">
+
+  <!-- NAVBAR -->
+  <nav class="bg-blue-600 text-white px-6 py-4 flex justify-between items-center shadow">
+
+    <div class="text-xl font-bold">
+      Task Manager
+    </div>
+
+    <div class="space-x-4 flex items-center">
+
+      @if (authService.isLoggedIn()) {
+        <span class="text-sm opacity-90">
+          {{ authService.getUserEmail() }}
+        </span>
+
+        <a routerLink="/dashboard" class="hover:underline">
+          Dashboard
+        </a>
+
+        <a routerLink="/tasks"
+           class="hover:underline">
+          Tasks
+        </a>
+
+        <button (click)="logout()"
+                class="bg-red-500 px-3 py-1 rounded hover:bg-red-600">
+          Logout
+        </button>
+      } @else {
+        <a routerLink="/login"
+           class="hover:underline">
+          Login
+        </a>
+
+        <a routerLink="/register"
+           class="hover:underline">
+          Register
+        </a>
+      }
+
+    </div>
+
+  </nav>
+
+  <!-- PAGE CONTENT -->
+  <main class="flex-1 p-6">
+    <!-- Loading Spinner -->
+    <app-loading-spinner></app-loading-spinner>
+    <!-- Toast Notifications -->
+    <app-toast></app-toast>
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-200 text-center p-3 text-sm text-gray-600">
+    <!-- © 2026 Task Manager App -->
+    <!-- {{ currentYear > 2026 ? ' - ' + currentYear : '' }} -->
+       {{ '© ' + currentYear + ' Task Manager App' }}
+  </footer>
+
+</div>

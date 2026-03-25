@@ -1,0 +1,52 @@
+ <div class="flex items-center justify-center bg-gray-100 mt-16"> 
+<!-- <div class="min-h-screen flex items-center justify-center bg-gray-100">  -->
+  <div class="bg-white p-8 rounded shadow-md w-96">
+
+    <h2 class="text-2xl font-bold mb-6 text-center">
+      Login
+    </h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" class="space-y-4">
+
+      <div>
+        <input type="email"
+               placeholder="Email"
+               formControlName="email"
+               class="w-full p-2 border rounded" />
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <small class="text-red-500">
+            Valid email required
+          </small>
+        }
+      </div>
+
+      <div>
+        <input type="password"
+               placeholder="Password"
+               formControlName="password"
+               class="w-full p-2 border rounded" />
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <small class="text-red-500">
+            Password is required
+          </small>
+        }
+      </div>
+
+      @if (errorMessage) {
+        <div class="text-red-500 text-sm">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button type="submit"
+              [disabled]="isLoading"
+              class="w-full bg-blue-600 text-white p-2 rounded hover:bg-blue-700">
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+
+    </form>
+
+  </div>
+
+ </div> 
+

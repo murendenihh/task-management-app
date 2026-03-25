@@ -1,0 +1,35 @@
+
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: task_sqlserver
+    environment:
+      SA_PASSWORD: "YourStrong!Pass123"
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+  taskapi:
+    build: ./taskAPI
+    container_name: task_api
+    ports:
+      - "5000:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver;Database=TaskDB;User=sa;Password=YourStrong!Pass123;TrustServerCertificate=True"
+
+  taskui:
+    build: ./taskUI
+    container_name: task_frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - taskapi
+
+volumes:
+  sql_data:

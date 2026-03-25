@@ -1,0 +1,10 @@
+<div class="fixed top-5 right-5 space-y-3 z-50">
+
+      <div *ngFor="let toast of toasts"
+           class="px-4 py-3 rounded shadow-lg text-white transition-all"
+           [ngClass]="getClass(toast.type)">
+
+        {{ toast.message }}
+      </div>
+
+    </div>

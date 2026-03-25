@@ -1,0 +1,112 @@
+<div class="max-w-6xl mx-auto mt-10 space-y-8">
+
+  <!-- Welcome Section -->
+  <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-8 rounded-2xl shadow-lg">
+    <h1 class="text-3xl font-bold mb-2">
+      Welcome back 👋
+    </h1>
+    <p class="opacity-90">
+        <!-- Displaying the logged-in user's email -->
+      {{ authService.getUserEmail() }}
+    </p>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid md:grid-cols-3 gap-6">
+
+    <!-- Total -->
+    <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <h3 class="text-gray-500 text-sm">Total Tasks</h3>
+      <p class="text-3xl font-bold mt-2">
+        {{ total }}
+      </p>
+    </div>
+
+    <!-- Completed -->
+    <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <h3 class="text-gray-500 text-sm">Completed</h3>
+      <p class="text-3xl font-bold text-green-600 mt-2">
+        {{ completed }}
+      </p>
+    </div>
+
+    <!-- Pending -->
+    <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+      <h3 class="text-gray-500 text-sm">Pending</h3>
+      <p class="text-3xl font-bold text-orange-500 mt-2">
+        {{ pending }}
+      </p>
+    </div>
+
+  </div>
+
+   <!-- Progress Section -->
+  <div class="bg-white shadow rounded-xl p-6">
+
+    <div class="flex justify-between mb-3">
+      <h3 class="text-lg font-semibold text-gray-700">
+        Completion Progress
+      </h3>
+
+      <span class="font-bold text-indigo-600">
+        {{ completionPercentage }}%
+      </span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="w-full bg-gray-200 rounded-full h-5 overflow-hidden">
+
+      <div
+        class="bg-indigo-600 h-5 rounded-full transition-all duration-500 ease-out"
+        [style.width.%]="completionPercentage">
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Recent Tasks -->
+  <div class="bg-white p-6 rounded-2xl shadow">
+
+    <div class="flex justify-between items-center mb-4">
+      <h2 class="text-xl font-semibold">
+        Recent Tasks
+      </h2>
+
+      <a routerLink="/tasks"
+         class="text-blue-600 hover:underline text-sm">
+        View All
+      </a>
+    </div>
+
+    <div *ngIf="recentTasks.length === 0"
+         class="text-gray-500 text-sm">
+      No tasks yet.
+    </div>
+
+    <div *ngFor="let task of recentTasks"
+         class="border-b py-3 flex justify-between items-center">
+
+      <div>
+        <p class="font-medium"
+           [class.line-through]="task.isCompleted">
+          {{ task.title }}
+        </p>
+        <p class="text-gray-500 text-sm">
+          {{ task.description }}
+        </p>
+      </div>
+
+      <span class="text-xs px-3 py-1 rounded-full"
+            [ngClass]="task.isCompleted 
+              ? 'bg-green-100 text-green-700' 
+              : 'bg-orange-100 text-orange-700'">
+        {{ task.isCompleted ? 'Completed' : 'Pending' }}
+      </span>
+
+    </div>
+
+  </div>
+
+</div>
+
